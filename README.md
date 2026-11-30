@@ -9,6 +9,6 @@ Goals:
   1. Predicting music genre from audio features.
   2. Finding correlations between popularity and danceability (and other features like genres). We also check whether danceability with other audio features can predict popularity.
 
-What is in which file:
+What is in which file: we have the raw .csv file (initial data), a clean .csv file (cleaned data), a python file for the code and a jupyter notebook file for graphs and visualization.
 
-How someone else would repeat your analysis:
+How someone else would repeat your analysis: they could run our tests and predict using new data, that way they could validate further our results.
