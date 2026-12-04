@@ -54,7 +54,7 @@ def evaluate(name, model, feats, target, k_list=(3, 5)):
     return out, model, pred, proba
 
 
-# ---------------------------------------------------------------- A) 114 genres
+# A) 114 genres
 print("\n=== A) 114 genres ===")
 rows, fitted = [], {}
 specs = [
@@ -74,7 +74,7 @@ a.to_csv(RES / "genre114_results.csv", index=False)
 best = a.iloc[1:].sort_values("macro_F1").iloc[-1]["model"]
 print("best 114-genre model:", best)
 
-# Figure 1: baseline vs models (accuracy and top-5)
+# baseline vs models (accuracy and top-5)
 plot = a.copy()
 plot["top5"] = plot["top5"].fillna(plot["accuracy"])   # dummy has no probabilities
 x = np.arange(len(plot)); w = 0.38
@@ -87,7 +87,7 @@ plt.ylabel("Accuracy on test set"); plt.title("Genre prediction, 114 genres")
 plt.legend(frameon=False)
 savefig("fig1_models_114_genres")
 
-# Figure 2: top-k curve of the best model
+# top-k curve of the best model
 m, feats, pred, proba = fitted[best]
 ks = np.arange(1, 11)
 curve = [topk_accuracy(proba, m.classes_, te["track_genre"], k) for k in ks]
@@ -100,7 +100,7 @@ plt.title("How many suggestions are needed?")
 savefig("fig2_topk_curve")
 pd.DataFrame({"k": ks, "top_k_accuracy": curve}).to_csv(RES / "genre114_topk.csv", index=False)
 
-# Figure 3: easiest and hardest genres
+# easiest and hardest genres
 f1 = pd.Series(f1_score(te["track_genre"], pred, average=None, labels=m.classes_),
                index=m.classes_).sort_values()
 f1.to_csv(RES / "genre114_f1_per_genre.csv", header=["F1"])
@@ -111,7 +111,7 @@ plt.xlabel("F1 score on test set"); plt.ylabel("Genre")
 plt.title("Hardest and easiest genres")
 savefig("fig3_f1_per_genre")
 
-# ---------------------------------------------------------------- B) 10 families
+# 10 families
 print("\n=== B) 10 genre families ===")
 rows_b, fitted_b = [], {}
 specs_b = [
@@ -129,7 +129,7 @@ b.to_csv(RES / "family_results.csv", index=False)
 best_b = b.iloc[1:].sort_values("macro_F1").iloc[-1]["model"]
 print("best family model:", best_b)
 
-# Figure 4: confusion matrix (rows normalised: "of tracks in family X, share predicted as Y")
+# confusion matrix (rows normalised: "of tracks in family X, share predicted as Y")
 m, feats, pred, proba = fitted_b[best_b]
 labels = sorted(df["family"].unique())
 cm = confusion_matrix(te["family"], pred, labels=labels, normalize="true")
@@ -146,7 +146,7 @@ plt.xlabel("Predicted family"); plt.ylabel("True family")
 plt.title(f"Genre families ({best_b})", fontsize=13)
 savefig("fig4_family_confusion")
 
-# Figure 5: which features matter (random forest impurity importance)
+# which features matter (random forest impurity importance)
 rf14 = fitted_b["Random forest, 14 features"][0]
 imp = pd.Series(rf14.feature_importances_, index=ALL_FEATURES).sort_values()
 imp.to_csv(RES / "family_feature_importance.csv", header=["importance"])
@@ -156,7 +156,7 @@ plt.xlabel("Random forest feature importance"); plt.ylabel("Audio feature")
 plt.title("What separates genre families?")
 savefig("fig5_feature_importance")
 
-# Figure 6: PCA map of the audio space, coloured by family
+# PCA map of the audio space, coloured by family
 samp = df.sample(min(8000, len(df)), random_state=SEED)
 Z = PCA(2, random_state=SEED).fit_transform(StandardScaler().fit_transform(samp[ALL_FEATURES]))
 plt.figure(figsize=(8, 6.5))
@@ -168,7 +168,7 @@ plt.xlabel("Principal component 1"); plt.ylabel("Principal component 2")
 plt.title("Genre families overlap heavily in audio space")
 savefig("fig6_pca_families")
 
-# ---------------------------------------------------------------- C) robustness
+# robustness
 print("\n=== C) robustness (best family model setup, random forest 14 features) ===")
 rob = []
 make_rf = lambda: RandomForestClassifier(100, min_samples_leaf=3, class_weight="balanced",
