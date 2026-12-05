@@ -55,7 +55,7 @@ def evaluate(name, model, feats, target, k_list=(3, 5)):
 
 
 # A) 114 genres
-print("\n=== A) 114 genres ===")
+print("A) 114 genres")
 rows, fitted = [], {}
 specs = [
     ("Baseline (most frequent)", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
@@ -76,7 +76,7 @@ print("best 114-genre model:", best)
 
 # baseline vs models (accuracy and top-5)
 plot = a.copy()
-plot["top5"] = plot["top5"].fillna(plot["accuracy"])   # dummy has no probabilities
+plot["top5"] = plot["top5"].fillna(plot["accuracy"]) # dummy has no probabilities
 x = np.arange(len(plot)); w = 0.38
 plt.figure(figsize=(10, 5.5))
 plt.bar(x - w / 2, plot["accuracy"], w, label="Exact genre (top-1)")
@@ -112,7 +112,7 @@ plt.title("Hardest and easiest genres")
 savefig("fig3_f1_per_genre")
 
 # 10 families
-print("\n=== B) 10 genre families ===")
+print("B) 10 genre families")
 rows_b, fitted_b = [], {}
 specs_b = [
     ("Baseline (most frequent)", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
@@ -169,7 +169,7 @@ plt.title("Genre families overlap heavily in audio space")
 savefig("fig6_pca_families")
 
 # robustness
-print("\n=== C) robustness (best family model setup, random forest 14 features) ===")
+print("C) robustness (best family model setup, random forest 14 features)")
 rob = []
 make_rf = lambda: RandomForestClassifier(100, min_samples_leaf=3, class_weight="balanced",
                                          random_state=SEED, n_jobs=1)
