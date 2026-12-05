@@ -1,17 +1,12 @@
-"""Shared settings and helper functions for the whole project (flat repository layout)."""
+"""Shared settings and helper functions for the whole project. Writes no files."""
 from pathlib import Path
 import numpy as np
-import pandas as pd
 import matplotlib.pyplot as plt
 from sklearn.model_selection import GroupShuffleSplit
 
 ROOT = Path(__file__).resolve().parent
-RES, FIG = ROOT / "results", ROOT / "figures"
-RAW = ROOT / "og_dataset.csv"          # original Kaggle file, never modified
-CLEAN = ROOT / "spotify-tracks.csv"    # written by dataCleaning.py
-for p in (RES, FIG):
-    p.mkdir(exist_ok=True)
-
+RAW = ROOT / "og_dataset.csv" # original Kaggle file, never modified
+CLEAN = ROOT / "spotify-tracks.csv" # cleaned version written by dataCleaning.py
 SEED = 42
 
 # 8 features used in the first modelling round (HW10)
@@ -49,12 +44,6 @@ FAMILIES = {
 GENRE_TO_FAMILY = {g: fam for fam, gs in FAMILIES.items() for g in gs}
 
 
-def load_clean():
-    if not CLEAN.exists():
-        raise SystemExit("Run src/01_prepare_data.py first.")
-    return pd.read_csv(CLEAN)
-
-
 def group_split(df, groups, test_size=0.2, seed=SEED):
     """Split so that all rows of one group (e.g. one track_id) stay on the same side."""
     tr, te = next(GroupShuffleSplit(1, test_size=test_size, random_state=seed)
@@ -71,11 +60,3 @@ def style():
     plt.rcParams.update({"font.size": 13, "axes.titlesize": 15, "axes.labelsize": 13,
                          "axes.spines.top": False, "axes.spines.right": False,
                          "figure.dpi": 110, "pdf.fonttype": 42})
-
-
-def savefig(name):
-    """Vector PDF for the poster (also a PNG preview)."""
-    plt.tight_layout()
-    plt.savefig(FIG / f"{name}.pdf")
-    plt.savefig(FIG / f"{name}.png", dpi=150)
-    plt.close()
