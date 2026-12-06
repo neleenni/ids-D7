@@ -1,4 +1,4 @@
-# ids-D7
+# IDS-D7
 
 Project name: Spotify streaming insights
 
@@ -30,7 +30,7 @@ popularityAnalysis.py - goal 2. Calculates correlations between popularity and t
 
 danceabilityAnalysis.py - goal 2. Looks at which features are related to danceability and how well other audio features predict it with linear and gradient boosting models.
 
-graphs.ipynb - notebook that makes all the figures for the poster, using the results of the scripts above.
+graphs.ipynb - notebook that makes all the graphs, using the results of the scripts above.
 
 ## How to repeat the analysis
 
