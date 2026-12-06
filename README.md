@@ -1,8 +1,11 @@
 # ids-D7
 
 Project name: Spotify streaming insights
+
 Authors: Nele Enni, Mia Grossthal, Kelis Laurimäe
+
 Motivation: Genre prediction and finding correlations between popularity and other features (eg danceability).
+
 Goals: 
   1. Predicting music genre from audio features.
   2. Finding correlations between popularity and danceability (and other features like genres). We also check whether danceability with other audio features can predict popularity.
@@ -11,9 +14,9 @@ Goals:
 
 Link to the original dataset: https://www.kaggle.com/datasets/darrylljk/spotify-tracks?fbclid=IwY2xjawVdmGRleHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkATAAAR8xaDSW1aacm7ednum7-6fIRU6equP8laZMZuaWRcx-W_K47dc0xLb53Ny7DQ_aem_915nBeB_SXQMVwwawnAT6Q
 
-og_dataset.csv - the original data.
+og_dataset.csv - the original data
 
-spotify-tracks.csv - the cleaned data.
+spotify-tracks.csv - the cleaned data
 
 ## Files
 
