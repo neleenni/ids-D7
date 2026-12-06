@@ -8,7 +8,8 @@ Motivation: Genre prediction and finding correlations between popularity and oth
 
 Goals: 
   1. Predicting music genre from audio features.
-  2. Finding correlations between popularity and danceability (and other features like genres). We also check whether danceability with other audio features can predict popularity.
+  2. Finding correlations between popularity and danceability (and other features like genres). 
+  Extra: We also check whether danceability with other audio features can predict popularity.
 
 ## Data
 
