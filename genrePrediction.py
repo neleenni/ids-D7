@@ -53,7 +53,7 @@ def run(quick=False, n_trees=40):
     print("A) 114 genres")
     rf = lambda: RandomForestClassifier(n_trees, min_samples_leaf=5, random_state=SEED, n_jobs=1)
     specs = [
-        ("Baseline (most frequent)", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
+        ("Baseline", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
         ("Logistic regression", make_pipeline(StandardScaler(), LogisticRegression(max_iter=300)), ALL_FEATURES),
         ("KNN (k=15)", make_pipeline(StandardScaler(), KNeighborsClassifier(15)), ALL_FEATURES),
         ("Random forest, 8 features", rf(), BASE_FEATURES),
