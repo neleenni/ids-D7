@@ -11,8 +11,9 @@ Goals:
 
 Link to the original dataset: https://www.kaggle.com/datasets/darrylljk/spotify-tracks?fbclid=IwY2xjawVdmGRleHRuA2FlbQIxMQBwZG9mBHNydGMGYXBwX2lkATAAAR8xaDSW1aacm7ednum7-6fIRU6equP8laZMZuaWRcx-W_K47dc0xLb53Ny7DQ_aem_915nBeB_SXQMVwwawnAT6Q
 
-og_dataset.csv - the original data
-spotify-tracks.csv - the cleaned data
+og_dataset.csv - the original data.
+
+spotify-tracks.csv - the cleaned data.
 
 ## Files
 
@@ -30,9 +31,9 @@ graphs.ipynb - notebook that makes all the figures for the poster, using the res
 
 ## How to repeat the analysis
 
-1. Install the libraries: "pip install pandas scikit-learn matplotlib seaborn jupyter"
-2. (Optional) Run "python dataCleaning.py" to create spotify-tracks.csv again from og_dataset.csv
-3. Run "python genrePrediction.py", "python popularityAnalysis.py" and "python danceabilityAnalysis.py" to print the results
+1. Install the libraries: "pip install pandas scikit-learn matplotlib seaborn jupyter".
+2. (Optional) Run "python dataCleaning.py" to create spotify-tracks.csv again from og_dataset.csv.
+3. Run "python genrePrediction.py", "python popularityAnalysis.py" and "python danceabilityAnalysis.py" to print the results.
 4. Open graphs.ipynb and choose Run All to draw the figures. "QUICK = True" uses a smaller sample and gives faster but different numbers, so use "QUICK = False" for the final results.
 
 Someone else can also run the same code on new data to further validate our results.
