@@ -28,7 +28,7 @@ genrePrediction.py - goal 1. Predicts the genre (114 genres and 10 genre familie
 
 popularityAnalysis.py - goal 2. Calculates correlations between popularity and the audio features, and tests whether audio features (with and without genre) can predict popularity (R², MAE) and recognise "hit" songs (ROC AUC).
 
-danceabilityAnalysis.py - goal 2. Looks at which features are related to danceability and how well other audio features predict it with linear and gradient boosting models.
+danceabilityAnalysis.py - Extra. Looks at which features are related to danceability and how well other audio features predict it with linear and gradient boosting models.
 
 graphs.ipynb - notebook that makes all the graphs, using the results of the scripts above.
 
