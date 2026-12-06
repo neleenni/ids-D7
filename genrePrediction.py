@@ -81,7 +81,7 @@ def run(quick=False, n_trees=40):
     rf100 = lambda: RandomForestClassifier(100, min_samples_leaf=3, class_weight="balanced",
                                            random_state=SEED, n_jobs=1)
     specs_b = [
-        ("Baseline (most frequent)", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
+        ("Baseline", DummyClassifier(strategy="most_frequent"), BASE_FEATURES),
         ("Random forest, 8 features", rf100(), BASE_FEATURES),
         ("Random forest, 14 features", rf100(), ALL_FEATURES),
         ("Gradient boosting, 14 features", HistGradientBoostingClassifier(max_iter=200, learning_rate=0.08, class_weight="balanced", random_state=SEED), ALL_FEATURES),
