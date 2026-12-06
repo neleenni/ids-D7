@@ -1,4 +1,4 @@
-"""Shared settings and helper functions for the whole project. Writes no files."""
+# Shared settings and helper functions for the whole project.
 from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
@@ -12,11 +12,11 @@ SEED = 42
 # 8 features used in the first modelling round (HW10)
 BASE_FEATURES = ["danceability", "energy", "loudness", "speechiness",
                  "acousticness", "instrumentalness", "liveness", "tempo"]
-# features that were dropped earlier but carry information (valence = mood, etc.)
+# features that were dropped earlier but carry important information, so we'll add them back
 EXTRA_FEATURES = ["valence", "key", "mode", "time_signature", "explicit", "duration_ms"]
 ALL_FEATURES = BASE_FEATURES + EXTRA_FEATURES
 
-# 114 genres are grouped into 10 broader families (our own grouping, see README)
+# 114 genres are grouped into 10 broader families (our own grouping)
 FAMILIES = {
     "rock": ["alt-rock", "alternative", "emo", "garage", "grunge", "hard-rock", "indie",
              "j-rock", "psych-rock", "punk", "punk-rock", "rock", "rock-n-roll", "rockabilly"],
@@ -45,7 +45,7 @@ GENRE_TO_FAMILY = {g: fam for fam, gs in FAMILIES.items() for g in gs}
 
 
 def group_split(df, groups, test_size=0.2, seed=SEED):
-    """Split so that all rows of one group (e.g. one track_id) stay on the same side."""
+    # Split so that all rows of one group stay on the same side
     tr, te = next(GroupShuffleSplit(1, test_size=test_size, random_state=seed)
                   .split(df, groups=groups))
     return tr, te

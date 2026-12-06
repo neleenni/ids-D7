@@ -1,14 +1,12 @@
-"""Step 3 - Goal 2: popularity vs. audio features. Writes no files.
+"""Goal 2: popularity vs. audio features.
 
-Questions
-  1. Which audio features correlate with popularity (danceability in particular)?
-  2. Can audio features predict popularity (regression) or whether a track is a "hit"
-     (top 25 % of popularity, classification)?
+Ansrwes questions like:
+  1. Which audio features correlate with popularity, danceability in particular?
+  2. Can audio features predict popularity (regression) or whether a track is in top 25 % of popularity?
   3. How much does genre add on top of the audio features?
 
-Unit: one row per UNIQUE track. Split: all tracks of one artist stay on the same side.
-run() RETURNS the results; the figures are drawn in figures.ipynb.
-Running the file prints the main tables:  python popularityAnalysis.py   (QUICK=1 for a fast test)
+All tracks of one artist stay on the same side.
+run() returns the results. The figures are drawn in graphs.ipynb.
 """
 import os
 import numpy as np
@@ -30,14 +28,14 @@ def run(quick=False):
         d = d.sample(20000, random_state=SEED).reset_index(drop=True)
     print("unique tracks:", len(d), "| share with popularity 0:", round((d.popularity == 0).mean(), 3))
 
-    # 1. correlations with popularity
+    # correlations with popularity
     corr = pd.DataFrame({
         "pearson": [d["popularity"].corr(d[f]) for f in ALL_FEATURES],
         "spearman": [d["popularity"].corr(d[f], method="spearman") for f in ALL_FEATURES],
     }, index=ALL_FEATURES).sort_values("spearman")
     print(corr.round(3))
 
-    # 2. prediction (test artists are unseen in training)
+    # prediction (test artists are unseen in training)
     tr_i, te_i = group_split(d, d["first_artist"])
     tr, te = d.iloc[tr_i], d.iloc[te_i]
     sets = {
@@ -46,7 +44,7 @@ def run(quick=False):
         "Audio + genre family": pd.concat([d[ALL_FEATURES], pd.get_dummies(d["family"]).astype(int)], axis=1),
         "Audio + exact genre": pd.concat([d[ALL_FEATURES], pd.get_dummies(d["track_genre"]).astype(int)], axis=1),
     }
-    thr = tr["popularity"].quantile(0.75)        # "hit" threshold from training data only
+    thr = tr["popularity"].quantile(0.75) # "hit" threshold from training data only
     print("hit threshold (75th percentile of training popularity):", thr)
 
     rows = []
@@ -71,7 +69,7 @@ def run(quick=False):
     results = pd.DataFrame(rows)
     print(results.round(3).to_string(index=False))
 
-    # 3. permutation importance of the audio-only model
+    # permutation importance of the audio-only model
     reg, X = models["Audio, 14 features"]
     sub = np.random.RandomState(SEED).choice(len(te), min(5000, len(te)), replace=False)
     pi = permutation_importance(reg, X.iloc[te_i].iloc[sub], te["popularity"].iloc[sub],

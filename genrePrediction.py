@@ -1,12 +1,11 @@
-"""Step 2 - Goal 1: predicting genre from audio features. Writes no files.
+"""Goal 1: predicting genre from audio features.
 
-run() trains and evaluates the models and RETURNS the results as DataFrames;
-the figures are drawn from them in the notebook figures.ipynb.
-Running the file prints the main tables:  python genrePrediction.py   (QUICK=1 for a fast test)
-
-  A) all 114 genres, judged by exact accuracy AND top-k accuracy
-  B) 10 genre families (our own grouping of the 114 genres)
-  C) robustness checks: 5-fold grouped cross-validation and an artist-grouped split
+run() trains and evaluates the models and returns the results as DataFrames;
+the figures are drawn from them in the notebook graphs.ipynb.
+Running the file prints the main tables.
+A) all 114 genres, judged by exact accuracy AND top-k accuracy
+B) 10 genre families, our own grouping of the 114 genres
+C) robustness checks: 5-fold grouped cross-validation and an artist-grouped split
 """
 import os
 import time
@@ -50,7 +49,7 @@ def run(quick=False, n_trees=40):
         print({k: (round(v, 3) if isinstance(v, float) else v) for k, v in out.items()})
         return out, model, pred, proba
 
-    # ------------------------------------------------------------ A) 114 genres
+    # A) 114 genres
     print("A) 114 genres")
     rf = lambda: RandomForestClassifier(n_trees, min_samples_leaf=5, random_state=SEED, n_jobs=1)
     specs = [
@@ -71,13 +70,13 @@ def run(quick=False, n_trees=40):
     print("best 114-genre model:", best)
 
     m, pred, proba = fitted[best]
-    ks = np.arange(1, 11)                                      # top-k curve of the best model
+    ks = np.arange(1, 11)
     topk = pd.DataFrame({"k": ks, "top_k_accuracy": [
         topk_accuracy(proba, m.classes_, te["track_genre"], k) for k in ks]})
     f1_genre = pd.Series(f1_score(te["track_genre"], pred, average=None, labels=m.classes_),
                          index=m.classes_).sort_values()
 
-    # ------------------------------------------------------------ B) 10 families
+    # B) 10 families
     print("B) 10 genre families")
     rf100 = lambda: RandomForestClassifier(100, min_samples_leaf=3, class_weight="balanced",
                                            random_state=SEED, n_jobs=1)
@@ -96,7 +95,7 @@ def run(quick=False, n_trees=40):
     best_family = families.iloc[1:].sort_values("macro_F1").iloc[-1]["model"]
     print("best family model:", best_family)
 
-    # confusion matrix (rows normalised: "of tracks in family X, share predicted as Y")
+    # confusion matrix
     labels = sorted(df["family"].unique())
     cm = pd.DataFrame(confusion_matrix(te["family"], fitted_b[best_family][1],
                                        labels=labels, normalize="true"),
@@ -104,11 +103,11 @@ def run(quick=False, n_trees=40):
     importance = pd.Series(fitted_b["Random forest, 14 features"][0].feature_importances_,
                            index=ALL_FEATURES).sort_values()
 
-    samp = df.sample(min(8000, len(df)), random_state=SEED)    # PCA map of the audio space
+    samp = df.sample(min(8000, len(df)), random_state=SEED) # PCA map of the audio space
     Z = PCA(2, random_state=SEED).fit_transform(StandardScaler().fit_transform(samp[ALL_FEATURES]))
     pca = pd.DataFrame({"PC1": Z[:, 0], "PC2": Z[:, 1], "family": samp["family"].values})
 
-    # ------------------------------------------------------------ C) robustness
+    # C) robustness
     print("C) robustness (random forest, 14 features, genre families)")
     scores = []
     for a_i, b_i in GroupKFold(5).split(df, groups=df["track_id"]):
@@ -119,7 +118,7 @@ def run(quick=False, n_trees=40):
     sc = np.array(scores)
     rob = [{"setup": "5-fold CV, grouped by track_id", "accuracy_mean": sc[:, 0].mean(),
             "accuracy_std": sc[:, 0].std(), "macroF1_mean": sc[:, 1].mean(), "macroF1_std": sc[:, 1].std()}]
-    tr_a, te_a = group_split(df, df["first_artist"])           # whole artists unseen in training
+    tr_a, te_a = group_split(df, df["first_artist"]) # whole artists unseen in training
     r = rf100().fit(df.iloc[tr_a][ALL_FEATURES], df.iloc[tr_a]["family"])
     p = r.predict(df.iloc[te_a][ALL_FEATURES])
     rob.append({"setup": "single split, grouped by artist",

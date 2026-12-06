@@ -1,13 +1,9 @@
-"""Goal 2b - what is danceability related to? (tempo, energy, liveness and others). Writes no files.
+""" What is danceability related to? (tempo, energy, liveness and others).
 
 How well can danceability be predicted from tempo, energy and liveness, and is the
 relationship linear? We compare a linear model with gradient boosting (non-linear).
-NOTE: this shows association, not causation - and Spotify computes danceability partly
-from tempo and rhythm, so a link with tempo is partly by design.
 
-Unit: one row per unique track. Split: test artists are unseen in training.
-run() RETURNS the results; the figures are drawn in figures.ipynb.
-Running the file prints the main tables:  python danceabilityAnalysis.py   (QUICK=1 for a fast test)
+run() returns the results. The figures are drawn in graphs.ipynb.
 """
 import os
 import numpy as np
@@ -23,7 +19,7 @@ from common import group_split, SEED
 from dataCleaning import load_clean
 
 TARGET = "danceability"
-THREE = ["tempo", "energy", "liveness"]                      # the features we were asked about
+THREE = ["tempo", "energy", "liveness"] # the main features we want to predict
 MORE = THREE + ["valence", "loudness", "speechiness", "acousticness", "instrumentalness"]
 
 
@@ -31,7 +27,7 @@ def run(quick=False):
     d = load_clean().drop_duplicates("track_id").reset_index(drop=True)
     if quick:
         d = d.sample(20000, random_state=SEED).reset_index(drop=True)
-    tr_i, te_i = group_split(d, d["first_artist"])           # artists in test are unseen
+    tr_i, te_i = group_split(d, d["first_artist"])
     tr, te = d.iloc[tr_i], d.iloc[te_i]
     print(f"unique tracks: {len(d)}, train {len(tr)}, test {len(te)}")
 
@@ -60,18 +56,18 @@ def run(quick=False):
     results = pd.DataFrame([base] + rows)
     print("\n", results.round(3).to_string(index=False))
 
-    # standardised linear coefficients: change in danceability per +1 SD of the feature
+    # standardised linear coefficients, change in danceability per +1 SD of the feature
     lin, _ = models[("tempo + energy + liveness", "linear")]
     coef = pd.Series(lin[-1].coef_, index=THREE)
     print("\nLinear coefficients (change in danceability per +1 SD):\n", coef.round(4))
 
-    gb, feats = models[("8 audio features", "boosting")]     # which features matter
+    gb, feats = models[("8 audio features", "boosting")]
     sub = np.random.RandomState(SEED).choice(len(te), min(5000, len(te)), replace=False)
     pi = permutation_importance(gb, te[feats].iloc[sub], te[TARGET].iloc[sub],
                                 n_repeats=5, random_state=SEED, scoring="r2")
     importance = pd.Series(pi.importances_mean, index=feats).sort_values()
 
-    gb3, f3 = models[("tempo + energy + liveness", "boosting")]   # per genre family
+    gb3, f3 = models[("tempo + energy + liveness", "boosting")]
     te = te.assign(pred=gb3.predict(te[f3]))
     by_family = te.groupby("family").apply(
         lambda g: pd.Series({"n_tracks": len(g), "R2_boosting_3_features": r2_score(g[TARGET], g["pred"])}),
